@@ -1,31 +1,34 @@
 const trainerize = 'https://www.trainerize.me/profile/banxperformance/'
-export const coachProfile = trainerize + 'Banks.Telkamp/'
 export const instagram = 'https://www.instagram.com/coachbanx/'
 export const threads = 'https://www.threads.com/@coachbanx'
 const checkout = (plan: string) => trainerize + '?planGUID=' + plan + '&mode=checkout'
 export const consultation = checkout('60d0a5ef7b594ce49bd30f7d5c529d26')
-const coaching = checkout('37c544c1cb3f4f2bb2f1b1a2c7ecd322')
 
 export const navigation = [
   { path: '/', label: 'Home' },
-  { path: '/services', label: 'Services' },
-  { path: '/programs', label: 'Programs' },
+  { path: '/personal-training', label: 'Personal Training' },
+  { path: '/performance-training', label: 'Performance Training' },
+  { path: '/testimonials', label: 'Testimonials' },
   { path: '/contact', label: 'Contact' },
 ]
 
-export const services = [
-  { title: 'Speed Key', tag: 'Youth & adult athletes', description: 'Learn how to accelerate, sprint, and put force into the ground. Speed Key gives youth and adult athletes a dedicated space to work on the mechanics and strength behind getting faster.', url: consultation },
-  { title: 'Custom Online Training', tag: 'Train from anywhere', description: 'Get a program built around your goals, your equipment, and the time you actually have. Train where it makes sense for you, with structure and accountability from Coach Banx.', url: null },
-  { title: 'Personal Training', tag: 'Individual coaching', description: 'Build strength and conditioning with coaching that fits your starting point. Get feedback on your technique and a plan that changes as your confidence and abilities grow.', url: coaching },
-  { title: 'Post-Rehab Training', tag: 'Return to activity', description: 'Once you’ve been cleared to train, rebuild the strength and confidence you need for the activities you miss. This is performance coaching after rehab, not a replacement for clinical care.', url: coaching },
-  { title: 'Performance Training', tag: 'Sport & competition', description: 'Develop the strength, power, and conditioning your sport demands. Train with intent in the gym so you can put those qualities to work in practice and competition.', url: coaching },
+const kngdm = 'https://elite.thekngdmsp.com/packages/'
+
+export const personalTraining = [
+  { sessions: 4, price: '$480', priceNote: '/ month', perSession: '$120 / session', detail: 'One coached session each week — consistent strength work with room to recover.', url: kngdm + '89863/purchase/' },
+  { sessions: 8, price: '$800', priceNote: '/ month', perSession: '$100 / session', detail: 'Two coached sessions each week — more frequency for faster progress.', url: kngdm + '89864/purchase/' },
+  { sessions: 12, price: '$1,020', priceNote: '/ month', perSession: '$85 / session', detail: 'Three coached sessions each week — a serious training rhythm.', url: kngdm + '89865/purchase/' },
+  { sessions: 16, price: '$1,120', priceNote: '/ month', perSession: '$70 / session', detail: 'Four coached sessions each week — maximum coaching and accountability.', url: kngdm + '89866/purchase/' },
 ]
 
-export const programs = [
-  { name: 'Greenhorn', goal: 'Build your base', description: 'New to structured training? Start here. Establish a routine, build foundational strength, and get comfortable with the movements you’ll return to for years.', url: checkout('2ec862192f0440e78b79f7a32e7844b4') },
-  { name: 'Bolt', goal: 'Get faster', description: 'A speed and power program for athletes who want to move faster, change direction more confidently, and bring more pop to their first step.', url: checkout('204271cf512a4c64a4310fc8ad40d1dd') },
-  { name: 'Composite', goal: 'Build strength & endurance', description: 'Train strength and conditioning together. Composite is for people who want to lift well, improve their endurance, and keep both in the same plan.', url: checkout('34a45435f6c542fdb389c00c246e02be') },
+export const performanceTraining = [
+  { name: 'Single Session', price: '$200', priceNote: '/ session', detail: 'One hand-coached session. Pay per visit, no commitment.', url: kngdm + '30019/purchase/' },
+  { name: '5-Pack', price: '$150', priceNote: '/ session', detail: '5 sessions · $750 total', url: kngdm + '36290/purchase/' },
+  { name: '10-Pack', price: '$125', priceNote: '/ session', detail: '10 sessions · $1,250 total', url: kngdm + '47679/purchase/' },
+  { name: '20-Pack', price: '$110', priceNote: '/ session', detail: '20 sessions · $2,200 total', url: kngdm + '39041/purchase/' },
 ]
+
+export const performanceIncludes = ['Hand-coached every rep', 'Custom phasing', 'No recurring commitment']
 
 export const testimonials = [
   { name: 'Alex', quote: 'He listens carefully, adjusts in real time, and tailors programming to my specific goals.' },

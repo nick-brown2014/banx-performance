@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/services", "destination": "/personal-training", "permanent": true },
+    { "source": "/programs", "destination": "/testimonials", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
