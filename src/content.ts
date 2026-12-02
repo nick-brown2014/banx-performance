@@ -28,6 +28,10 @@ export const performanceTraining = [
   { name: '20-Pack', price: '$110', priceNote: '/ session', detail: '20 sessions · $2,200 total', url: kngdm + '39041/purchase/' },
 ]
 
+export const onlineTraining = { name: 'Online Training', detail: 'Custom programming and coaching from Coach Banks through Trainerize — train anywhere, on your schedule.', url: trainerize + '?planGUID=37c544c1cb3f4f2bb2f1b1a2c7ecd322&mode=checkout', cta: 'Get started' }
+
+export const memberships = { name: 'Memberships', price: 'From $219', priceNote: '/ month', detail: 'Monthly KNGDM memberships with a set number of hand-coached speed, strength, and skills sessions.', url: 'https://www.kngdmsp.com/memberships', cta: 'View memberships' }
+
 export const performanceIncludes = ['Hand-coached every rep', 'Custom phasing', 'Coaching committed to you']
 
 export const testimonials = [

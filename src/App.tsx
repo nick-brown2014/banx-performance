@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Dumbbell, Instagram, MapPin, Menu, Quote, X, Zap, type LucideIcon } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { aboutBanks, consultation, instagram, navigation, performanceIncludes, performanceTraining, personalTraining, testimonials, threads } from './content'
+import { aboutBanks, consultation, instagram, memberships, navigation, onlineTraining, performanceIncludes, performanceTraining, personalTraining, testimonials, threads } from './content'
 
-type Package = typeof personalTraining[number] | typeof performanceTraining[number]
+type Package = typeof personalTraining[number] | typeof performanceTraining[number] | typeof onlineTraining | typeof memberships
 
 function Brand({ mark = false }: { mark?: boolean }) {
   return (
@@ -156,15 +156,17 @@ function PageIntro({ kicker, title, accent, children }: { kicker: string; title:
 
 function PackageCard({ pkg, index, Icon }: { pkg: Package; index: number; Icon: LucideIcon }) {
   return (
-    <article className="program-card package-card">
+    <article className={'cta' in pkg ? 'program-card package-card is-wide' : 'program-card package-card'}>
       <div className="card-top"><span className="card-icon"><Icon size={25} strokeWidth={1.7} /></span><span className="tag">PACKAGE / 0{index + 1}</span></div>
-      {'sessions' in pkg
-        ? <h3 className="package-count"><span>{pkg.sessions}</span>{' '}sessions / month</h3>
-        : <h3>{pkg.name}</h3>}
-      <p className="package-price">{pkg.price}{' '}<span className="price-per">{pkg.priceNote}</span></p>
-      {'perSession' in pkg && <p className="tag package-per-session">{pkg.perSession}</p>}
-      <p className="package-detail">{pkg.detail}</p>
-      <a className="text-link" href={pkg.url} target="_blank" rel="noopener noreferrer">Purchase <ArrowUpRight size={17} /><span className="visually-hidden"> (opens in a new tab)</span></a>
+      <div className="package-body">
+        {'sessions' in pkg
+          ? <h3 className="package-count"><span>{pkg.sessions}</span>{' '}sessions / month</h3>
+          : <h3>{pkg.name}</h3>}
+        {'price' in pkg && <p className="package-price">{pkg.price}{' '}<span className="price-per">{pkg.priceNote}</span></p>}
+        {'perSession' in pkg && <p className="tag package-per-session">{pkg.perSession}</p>}
+        <p className="package-detail">{pkg.detail}</p>
+      </div>
+      <a className="text-link" href={pkg.url} target="_blank" rel="noopener noreferrer">{'cta' in pkg ? pkg.cta : 'Purchase'} <ArrowUpRight size={17} /><span className="visually-hidden"> (opens in a new tab)</span></a>
     </article>
   )
 }
@@ -184,9 +186,9 @@ function PersonalTraining() {
       <section className="section shell">
         <div className="section-intro">
           <div><Overline>Monthly packages</Overline><h2>CHOOSE YOUR<br />FREQUENCY.</h2></div>
-          <p>Every package is one-on-one coaching at KNGDM in Englewood. Pick the session count that fits your schedule.</p>
+          <p>In-person packages are one-on-one coaching at KNGDM in Englewood. Pick the session count that fits your schedule, or train remotely with online coaching.</p>
         </div>
-        <PackageGrid items={personalTraining} Icon={Dumbbell} />
+        <PackageGrid items={[...personalTraining, onlineTraining]} Icon={Dumbbell} />
         <ConsultBox />
       </section>
       <NextStep />
@@ -206,7 +208,7 @@ function PerformanceTraining() {
             <ul>{performanceIncludes.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         </div>
-        <PackageGrid items={performanceTraining} Icon={Zap} />
+        <PackageGrid items={[...performanceTraining, memberships]} Icon={Zap} />
         <ConsultBox />
       </section>
       <NextStep />
