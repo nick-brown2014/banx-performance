@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { navigation, performanceTraining, personalTraining } from './content.ts'
+import { aboutBanks, consultation, navigation, performanceTraining, personalTraining } from './content.ts'
 
 test('personal training has four monthly packages in order with prices and distinct KNGDM checkouts', () => {
   assert.deepEqual(personalTraining.map(({ sessions }) => sessions), [4, 8, 12, 16])
@@ -33,4 +33,9 @@ test('site navigation uses the new page structure', () => {
   }
   assert.ok(paths.includes('/testimonials'))
   assert.deepEqual(paths, ['/', '/personal-training', '/performance-training', '/testimonials', '/contact'])
+})
+
+test('consultation and about links point to the current Trainerize plan and KNGDM bio', () => {
+  assert.equal(consultation, 'https://www.trainerize.me/profile/banxperformance/?planGUID=73df8f8756ae43fbbfd90f1172cee3d1')
+  assert.equal(aboutBanks, 'https://www.kngdmsp.com/about')
 })

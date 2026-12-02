@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Crosshair, Dumbbell, Instagram, MapPin, Menu, Quote, X, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Dumbbell, Instagram, MapPin, Menu, Quote, X, Zap, type LucideIcon } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { consultation, instagram, navigation, performanceIncludes, performanceTraining, personalTraining, testimonials, threads } from './content'
+import { aboutBanks, consultation, instagram, navigation, performanceIncludes, performanceTraining, personalTraining, testimonials, threads } from './content'
 
 type Package = typeof personalTraining[number] | typeof performanceTraining[number]
 
@@ -25,7 +25,7 @@ function Header() {
         <nav className={open ? 'site-nav is-open' : 'site-nav'} id="site-nav" aria-label="Main navigation" onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false) }}>
           {navigation.map(({ path, label }) => <NavLink key={path} to={path} end={path === '/'} onClick={() => setOpen(false)}>{label}</NavLink>)}
         </nav>
-        <Link className="button header-cta" to="/contact">Train with Banx <ArrowUpRight /></Link>
+        <Link className="button header-cta" to="/contact">Train with Banks <ArrowUpRight /></Link>
       </div>
     </header>
   )
@@ -57,7 +57,7 @@ function NextStep({ title = 'LET’S GET TO WORK.' }: { title?: string }) {
   return (
     <section className="next-step">
       <div className="shell next-inner">
-        <div><Overline>Take the next step</Overline><h2>{title}</h2><p>Tell Coach Banx where you are and what you want to work toward.</p></div>
+        <div><Overline>Take the next step</Overline><h2>{title}</h2><p>Tell Coach Banks where you are and what you want to work toward.</p></div>
         <Link className="button" to="/contact">Let’s talk training <ArrowUpRight /></Link>
       </div>
     </section>
@@ -73,14 +73,14 @@ function TestimonialCards() {
 }
 
 function ConsultBox() {
-  return <aside className="consult-box"><div><h2>NOT SURE WHERE TO START?</h2><p>Book a consultation to talk through your goals with Coach Banx.</p></div><a href={consultation} className="button">Book a consult <ArrowUpRight /></a></aside>
+  return <aside className="consult-box"><div><h2>NOT SURE WHERE TO START?</h2><p>Book a consultation to talk through your goals with Coach Banks.</p></div><a href={consultation} className="button">Book a consult <ArrowUpRight /></a></aside>
 }
 
 function Home() {
   const featured = [
-    { icon: Dumbbell, tag: '01 / IN PERSON', title: 'Personal training', description: 'One-on-one strength and conditioning with Coach Banx — coaching that adapts as you get stronger.', path: '/personal-training' },
+    { icon: Dumbbell, tag: '01 / IN PERSON', title: 'Personal training', description: 'One-on-one strength and conditioning with Coach Banks — coaching that adapts as you get stronger.', path: '/personal-training' },
     { icon: Zap, tag: '02 / SPORT', title: 'Athletic performance', description: 'Build the strength, speed, and power your sport demands, with work that transfers to competition.', path: '/performance-training' },
-    { icon: Quote, tag: '03 / RESULTS', title: 'Client results', description: 'Hear from athletes and everyday trainees who train with Coach Banx at KNGDM.', path: '/testimonials' },
+    { icon: Quote, tag: '03 / RESULTS', title: 'Client results', description: 'Hear from athletes and everyday trainees who train with Coach Banks at KNGDM.', path: '/testimonials' },
   ]
   return (
     <>
@@ -90,16 +90,15 @@ function Home() {
         <div className="shell hero-content">
           <Overline>Strength & performance coaching</Overline>
           <h1>TRAIN WITH<br /><em>PURPOSE.</em></h1>
-          <p>Build strength, move faster, and show up ready. Train with Coach Banx at KNGDM Sports Performance in Englewood.</p>
+          <p>Build strength, move faster, and show up ready. Train with Coach Banks at KNGDM Sports Performance in Englewood.</p>
           <div className="hero-actions">
             <Link to="/personal-training" className="button">Personal training <ArrowUpRight /></Link>
             <Link to="/performance-training" className="button outline">Performance training <ArrowRight /></Link>
           </div>
           <a className="hero-location" href="#training"><ArrowDown size={15} /> Englewood, CO</a>
         </div>
-        <div className="hero-mark" aria-hidden="true"><Crosshair size={21} /><span>01 / BANX PERFORMANCE</span></div>
       </section>
-      <div className="values-strip" aria-label="Banx core values">
+      <div className="values-strip" aria-label="Banx Performance core values">
         <div className="shell values-inner">
           {['Belief', 'Accountability', 'Toughness', 'Dedication'].map((value) => <span key={value}><i aria-hidden="true" />{value}</span>)}
         </div>
@@ -120,14 +119,14 @@ function Home() {
       </section>
       <section className="coach-section section" aria-labelledby="coach-heading">
         <div className="shell coach-grid">
-          <figure className="coach-image"><img src="/assets/coach-banx.webp" alt="Banks Telkamp, Coach Banx" loading="lazy" /><figcaption>BANKS TELKAMP / CSCS</figcaption></figure>
+          <figure className="coach-image"><img src="/assets/coach-banx.webp" alt="Coach Banks Telkamp" loading="lazy" /><figcaption>BANKS TELKAMP / CSCS</figcaption></figure>
           <div>
             <Overline>02 / Meet the coach</Overline>
             <h2 id="coach-heading">MEET COACH <em>BANKS.</em></h2>
             <p className="overline coach-subtitle"><span aria-hidden="true" />Founder of BANXPERFORMANCE | Strength &amp; Conditioning Coach | CSCS</p>
-            <p>Coach Banks is a Certified Strength and Conditioning Specialist. His collegiate sports performance experience at the DI level includes working with a variety of sports.</p>
-            <p>Banks founded BANXPERFORMANCE to bridge the gap between sport science and performance. His approach combines evidence-based training, individualized programming and performance testing to develop strength, speed, power and physical resilience.</p>
-            <p>We welcome everyone from competitive athletes to individuals seeking improved health and longevity, we are committed to purposeful training, measurable and repeatable results and sustainable development.</p>
+            <p>Coach Banks is a Certified Strength and Conditioning Specialist (CSCS), sports performance coach, and founder of BanxPerformance. He focuses on improving qualities that pertain to an athlete’s sport such as strength, speed, power, agility, and long-term physical performance. His philosophy emphasizes repeatable approaches, informed coaching decisions, and a wholistic outlook on human performance development. With coaching and playing experience at the collegiate level &amp; graduate studies in exercise and sport science, BanxPerformance combines evidence-based training, coaching, and programming to help athletes maximize their potential.</p>
+            <p className="coach-tagline">Train with purpose. Perform with confidence.</p>
+            <a className="button" href={aboutBanks}>More about me <ArrowUpRight /></a>
           </div>
         </div>
       </section>
@@ -181,7 +180,7 @@ function PackageGrid({ items, Icon }: { items: Package[]; Icon: LucideIcon }) {
 function PersonalTraining() {
   return (
     <>
-      <PageIntro kicker="Personal training" title="ONE ON ONE" accent="COACHING.">Train one-on-one with Coach Banx at KNGDM Sports Performance. Build strength, move better, and stay accountable with a monthly package that fits your week.</PageIntro>
+      <PageIntro kicker="Personal training" title="ONE ON ONE" accent="COACHING.">Train one-on-one with Coach Banks at KNGDM Sports Performance. Build strength, move better, and stay accountable with a monthly package that fits your week.</PageIntro>
       <section className="section shell">
         <div className="section-intro">
           <div><Overline>Monthly packages</Overline><h2>CHOOSE YOUR<br />FREQUENCY.</h2></div>
@@ -198,7 +197,7 @@ function PersonalTraining() {
 function PerformanceTraining() {
   return (
     <>
-      <PageIntro kicker="Performance training" title="BUILT FOR" accent="ATHLETES.">Sports performance training for athletes who want strength, speed, power, and resilience — hand-coached by Coach Banx at KNGDM.</PageIntro>
+      <PageIntro kicker="Performance training" title="BUILT FOR" accent="ATHLETES.">Sports performance training for athletes who want strength, speed, power, and resilience — hand-coached by Coach Banks at KNGDM.</PageIntro>
       <section className="section shell">
         <div className="section-intro">
           <div><Overline>Performance packages</Overline><h2>POWER, SPEED,<br />AND RESILIENCE.</h2></div>
@@ -218,7 +217,7 @@ function PerformanceTraining() {
 function Testimonials() {
   return (
     <>
-      <PageIntro kicker="Client feedback" title="THE WORK" accent="SHOWS.">Don’t take our word for it. Here’s what athletes and everyday trainees say after training with Coach Banx.</PageIntro>
+      <PageIntro kicker="Client feedback" title="THE WORK" accent="SHOWS.">Don’t take our word for it. Here’s what athletes and everyday trainees say after training with Coach Banks.</PageIntro>
       <section className="section shell testimonials">
         <TestimonialCards />
       </section>
@@ -256,7 +255,7 @@ function Contact() {
 
   return (
     <>
-      <PageIntro kicker="Contact Coach Banx" title="LET’S TALK" accent="TRAINING.">Tell me what you’re working toward, what’s getting in the way, and where you’d like to start.</PageIntro>
+      <PageIntro kicker="Contact Coach Banks" title="LET’S TALK" accent="TRAINING.">Tell me what you’re working toward, what’s getting in the way, and where you’d like to start.</PageIntro>
       <div className="section shell contact-grid">
         <section className="contact-details">
           <Overline>KNGDM · Englewood</Overline><h2>GET IN TOUCH.</h2>
@@ -272,7 +271,7 @@ function Contact() {
           <label htmlFor="message">Message <span>(required)</span></label><textarea name="message" id="message" rows={5} maxLength={1500} required disabled={sending} />
           <div hidden><label htmlFor="website">Leave this field empty</label><input name="website" id="website" tabIndex={-1} autoComplete="off" /></div>
           <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send message'} <ArrowUpRight /></button>
-          {status === 'success' && <p className="form-status success" role="status">Thanks for reaching out. Your message was sent to Coach Banx.</p>}
+          {status === 'success' && <p className="form-status success" role="status">Thanks for reaching out. Your message was sent to Coach Banks.</p>}
           {status === 'invalid' && <p className="form-status error" role="alert">Check that your name, email, and message are filled in correctly.</p>}
           {status === 'error' && <p className="form-status error" role="alert">We couldn’t send your message. Please try again in a few minutes.</p>}
         </form>

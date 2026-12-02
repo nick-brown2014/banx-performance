@@ -1,8 +1,8 @@
 const trainerize = 'https://www.trainerize.me/profile/banxperformance/'
 export const instagram = 'https://www.instagram.com/coachbanx/'
 export const threads = 'https://www.threads.com/@coachbanx'
-const checkout = (plan: string) => trainerize + '?planGUID=' + plan + '&mode=checkout'
-export const consultation = checkout('60d0a5ef7b594ce49bd30f7d5c529d26')
+export const consultation = trainerize + '?planGUID=73df8f8756ae43fbbfd90f1172cee3d1'
+export const aboutBanks = 'https://www.kngdmsp.com/about'
 
 export const navigation = [
   { path: '/', label: 'Home' },
@@ -28,7 +28,7 @@ export const performanceTraining = [
   { name: '20-Pack', price: '$110', priceNote: '/ session', detail: '20 sessions · $2,200 total', url: kngdm + '39041/purchase/' },
 ]
 
-export const performanceIncludes = ['Hand-coached every rep', 'Custom phasing', 'No recurring commitment']
+export const performanceIncludes = ['Hand-coached every rep', 'Custom phasing', 'Coaching committed to you']
 
 export const testimonials = [
   { name: 'Alex', quote: 'He listens carefully, adjusts in real time, and tailors programming to my specific goals.' },

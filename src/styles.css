@@ -91,6 +91,8 @@ em{font-style:normal;color:var(--acid)}
 .text-link svg{flex:none}
 .text-link:hover{text-decoration:underline}
 .coach-grid .text-link{color:var(--acid);margin-top:22px}
+.coach-grid .button{margin-top:26px}
+.coach-grid p.coach-tagline{color:var(--paper);font-weight:800}
 .quote-card{display:grid;gap:21px;align-content:start}
 .quote-card svg{color:var(--green)}
 .quote-card blockquote{line-height:1.7;color:var(--mute);font-size:.91rem}
