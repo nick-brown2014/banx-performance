@@ -120,7 +120,7 @@ function Home() {
       </section>
       <section className="coach-section section" aria-labelledby="coach-heading">
         <div className="shell coach-grid">
-          <figure className="coach-image"><img src="/assets/coach-banx.webp" alt="Banks Telkamp, Coach Banx" loading="lazy" /><figcaption>BANKS TELKAMP / CSCS</figcaption></figure>
+          <figure className="coach-image"><img src="/assets/coach-banx.jpg" alt="Banks Telkamp, Coach Banx" loading="lazy" /><figcaption>BANKS TELKAMP / CSCS</figcaption></figure>
           <div>
             <Overline>02 / Meet the coach</Overline>
             <h2 id="coach-heading">MEET COACH <em>BANKS.</em></h2>
